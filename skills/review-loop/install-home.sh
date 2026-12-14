@@ -7,7 +7,9 @@ set -e
 
 # Resolve the skill folder from this script's own location, so the script
 # works from any directory and the symlink target is absolute.
-script_dir=$(cd "$(dirname "$0")" && pwd)
+# CDPATH is cleared because an exported CDPATH makes `cd` print the directory
+# it resolved, which would corrupt the captured path.
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 source_dir="$script_dir/review-loop"
 target="$HOME/.claude/skills/review-loop"
 
